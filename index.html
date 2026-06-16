@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Parking Dashboard</title></head>
+<body>
+  <h1>Live Parking Status</h1>
+  <h2 id="slots">Connecting...</h2>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+  <script>
+    const client = new Paho.MQTT.Client("broker.hivemq.com", 8000, "web_dashboard");
+    client.onMessageArrived = (msg) => {
+      document.getElementById("slots").innerHTML = "Available: " + msg.payloadString;
+    };
+    client.connect({onSuccess: () => {
+      client.subscribe("parking/slots/available");
+    }});
+  </script>
+</body>
+</html>
